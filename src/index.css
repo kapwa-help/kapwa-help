@@ -25,6 +25,13 @@
   --color-neutral-400: #9AD1D4;
   --color-base: #001A26;
 
+  --color-chart-violet: #B493FF;
+  --color-chart-lime: #C2ED5E;
+  --color-chart-pink: #FF97D5;
+  --background-image-chart-stripes: repeating-linear-gradient(
+    135deg, transparent 0 4px, var(--color-base) 4px 6px
+  );
+
   /* Landing-page palette — scoped by convention to src/pages/LandingPage.tsx.
      Do NOT use these on /demo/* app routes. */
   --color-landing-cream: #F4EDDF;

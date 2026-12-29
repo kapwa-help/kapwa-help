@@ -31,6 +31,9 @@ Use semantic class names — **never arbitrary Tailwind colors** (e.g., `bg-blue
 | `neutral-100` | `#CCDBDC` | Secondary text (cool off-white) |
 | `neutral-400` | `#9AD1D4` | Muted text, borders, labels (soft teal) |
 | `base` | `#001A26` | Page background (deep navy) |
+| `chart-violet` | `#B493FF` | Donation bars |
+| `chart-lime` | `#C2ED5E` | Donation bars |
+| `chart-pink` | `#FF97D5` | Donation bars |
 
 ## Theme
 
@@ -73,6 +76,10 @@ Use Tailwind's `/` opacity syntax for subtle variations:
 - `bg-error/20` — light badge backgrounds (errors, alerts)
 - `bg-success/20` — light badge backgrounds (positive indicators)
 
+### Donation bars
+
+`DonationsByOrg` uses eight opaque colors against the `base` track. The next eight bars repeat those colors with diagonal stripes. The pattern repeats after 16 bars. Each row also shows the organization, percentage and amount.
+
 ## Third-Party Overrides
 
 | Selector | Override | Reason |
@@ -84,5 +91,4 @@ Leaflet CSS is imported globally in `src/index.css` via `@import "leaflet/dist/l
 
 ## Known Limitations
 
-- **Bar chart palette (Issue #32):** `DonationsByOrg` uses 5 semantic colors + 3 opacity variants. With 6+ organizations, faded variants are hard to distinguish.
 - **Neutral scale override:** `neutral-50`, `neutral-100`, `neutral-400` shadow Tailwind's built-in neutral palette with custom values. Only these three stops are defined.
