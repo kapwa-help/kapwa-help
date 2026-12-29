@@ -5,14 +5,14 @@ type Props = {
 };
 
 const BAR_COLORS = [
-  "bg-primary",     // Primary
-  "bg-accent",      // Accent
-  "bg-success",     // Green
-  "bg-error",       // Red
-  "bg-warning",     // Orange
-  "bg-primary/70",  // Primary variant
-  "bg-accent/70",   // Accent variant
-  "bg-success/70",  // Green variant
+  "bg-primary",
+  "bg-accent",
+  "bg-success",
+  "bg-error",
+  "bg-warning",
+  "bg-chart-violet",
+  "bg-chart-lime",
+  "bg-chart-pink",
 ];
 
 export default function DonationsByOrg({ donations }: Props) {
@@ -27,6 +27,7 @@ export default function DonationsByOrg({ donations }: Props) {
       <div className="space-y-4">
         {donations.map((org, i) => {
           const pct = total > 0 ? (org.amount / total) * 100 : 0;
+          const striped = Math.floor(i / BAR_COLORS.length) % 2 === 1;
           return (
             <div key={org.name}>
               <div className="flex items-center justify-between text-sm">
@@ -35,7 +36,7 @@ export default function DonationsByOrg({ donations }: Props) {
               </div>
               <div className="mt-1 h-2 w-full rounded-full bg-base">
                 <div
-                  className={`h-2 rounded-full ${BAR_COLORS[i % BAR_COLORS.length]}`}
+                  className={`h-2 rounded-full ${BAR_COLORS[i % BAR_COLORS.length]} ${striped ? "bg-chart-stripes" : ""}`}
                   style={{ width: `${pct}%` }}
                 />
               </div>
